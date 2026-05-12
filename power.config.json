@@ -1,0 +1,14 @@
+{
+  "version": "1.0",
+  "appId": "e004c51f-e1c0-402a-9621-8765793ca754",
+  "appDisplayName": "josh-dashboard-3",
+  "region": "prod",
+  "environmentId": "be6896e1-96f1-ebd4-9291-bb7afd80c186",
+  "description": " ",
+  "buildPath": "./dist",
+  "buildEntryPoint": "index.html",
+  "localAppUrl": "http://localhost:3000",
+  "logoPath": "Default",
+  "connectionReferences": {},
+  "databaseReferences": {}
+}

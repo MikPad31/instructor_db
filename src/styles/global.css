@@ -1,0 +1,181 @@
+:root {
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --ink: #17212b;
+  --muted: #617184;
+  --line: #d9e1ea;
+  --accent: #1f6feb;
+  --good: #0f9d58;
+  --warn: #f59e0b;
+  --bad: #dc2626;
+  --font: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", "Fira Code", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+h1 {
+  font-size: 30px;
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+h2 {
+  font-size: 18px;
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
+select,
+input[type="file"] {
+  font-family: var(--font);
+}
+
+/* ── Utility ───────────────────────────────────────────── */
+.hidden {
+  display: none !important;
+}
+
+/* ── Layout ────────────────────────────────────────────── */
+.wrap {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* ── Card ───────────────────────────────────────────────── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 1px 1px rgba(16, 24, 40, 0.02);
+  min-width: 0;
+}
+
+/* ── Pill ───────────────────────────────────────────────── */
+.pill {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #eef4ff;
+  color: #2457d6;
+  white-space: nowrap;
+}
+
+/* ── Table ──────────────────────────────────────────────── */
+.table-wrap {
+  max-height: 430px;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  background: #fff;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .grid2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .wrap {
+    padding: 12px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .card {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  h2 {
+    font-size: 16px;
+  }
+
+  .table-wrap {
+    max-height: 320px;
+  }
+
+  table {
+    font-size: 12px;
+    min-width: 620px;
+  }
+
+  th,
+  td {
+    padding: 8px 6px;
+  }
+
+  .small {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 420px) {
+  .wrap {
+    padding: 10px;
+  }
+
+  table {
+    min-width: 560px;
+  }
+}

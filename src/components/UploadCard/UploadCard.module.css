@@ -1,0 +1,94 @@
+.uploadCard {
+  margin-bottom: 16px;
+}
+
+.uploadRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.uploadGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(240px, 1fr));
+  gap: 14px;
+  width: 100%;
+  align-items: start;
+}
+
+.uploadBox {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  padding: 12px;
+  min-width: 0;
+}
+
+.uploadLabel {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.uploadHelper {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+  margin-top: 6px;
+}
+
+.statusRow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.status {
+  color: var(--muted);
+  font-size: 14px;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.warn {
+  color: #9a6700;
+}
+
+input[type="file"] {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .uploadRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .uploadGrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .uploadBox {
+    padding: 10px;
+  }
+
+  .statusRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  input[type="file"] {
+    width: 100%;
+    font-size: 16px;
+  }
+}
