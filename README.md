@@ -2,6 +2,7 @@
 
 React conversion of the Instructor Dashboard (multi-schema upload).
 Supports the old LM export and the Dataverse GradesheetItem schema.
+When deployed as a static site, the dashboard falls back to bundled data if the PowerApps runtime is not available.
 
 ## Project Structure
 

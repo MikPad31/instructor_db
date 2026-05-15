@@ -6,10 +6,11 @@
 
 import { useState, useCallback, useMemo, useEffect, useRef } from "react";
 import { mean, toNumber } from "../utils/dataUtils";
-import { readRowsFromFile } from "../utils/fileReader";
+import { readRowsFromFile, readRowsFromText } from "../utils/fileReader";
 import { readRowsFromPowerTable } from "../utils/powerTableReader";
 import { buildAppData } from "../utils/schemaBuilders";
 import { buildPredictionsFromApp, MODEL_FEATURES } from "../utils/predictionInference";
+import historicalCsv from "../data/train_160_200.csv?raw";
 
 const MODULE_FEATURE_SET = new Set(MODEL_FEATURES);
 
@@ -208,7 +209,13 @@ export function useDashboardData() {
     let active = true;
     const loadHistorical = async () => {
       try {
-        const rows = await readRowsFromPowerTable("Student Growth Record");
+        let rows;
+        try {
+          rows = await readRowsFromPowerTable("Student Growth Record");
+        } catch (powerErr) {
+          console.warn("PowerApps table load failed, falling back to bundled CSV.", powerErr);
+          rows = readRowsFromText(historicalCsv);
+        }
         const passRows = rows.filter((row) => toNumber(row.AWC_stream_binary) === 1);
         const averages = {};
         MODEL_FEATURES.forEach((module) => {
@@ -222,12 +229,6 @@ export function useDashboardData() {
         }
       } catch (err) {
         console.error(err);
-        if (active) {
-          setStatus({
-            msg: "Could not load Student Growth Record from the PowerApps runtime.",
-            warn: true,
-          });
-        }
       }
     };
 
