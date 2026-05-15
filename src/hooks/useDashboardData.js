@@ -7,7 +7,6 @@
 import { useState, useCallback, useMemo, useEffect, useRef } from "react";
 import { mean, toNumber } from "../utils/dataUtils";
 import { readRowsFromFile, readRowsFromText } from "../utils/fileReader";
-import { readRowsFromPowerTable } from "../utils/powerTableReader";
 import { buildAppData } from "../utils/schemaBuilders";
 import { buildPredictionsFromApp, MODEL_FEATURES } from "../utils/predictionInference";
 import historicalCsv from "../data/train_160_200.csv?raw";
@@ -209,13 +208,7 @@ export function useDashboardData() {
     let active = true;
     const loadHistorical = async () => {
       try {
-        let rows;
-        try {
-          rows = await readRowsFromPowerTable("Student Growth Record");
-        } catch (powerErr) {
-          console.warn("PowerApps table load failed, falling back to bundled CSV.", powerErr);
-          rows = readRowsFromText(historicalCsv);
-        }
+        const rows = readRowsFromText(historicalCsv);
         const passRows = rows.filter((row) => toNumber(row.AWC_stream_binary) === 1);
         const averages = {};
         MODEL_FEATURES.forEach((module) => {
