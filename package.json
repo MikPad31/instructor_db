@@ -21,8 +21,8 @@
     "dev": "start pac code run && vite",
     "postinstall": "node ./scripts/copy-ort-wasm.mjs",
     "prebuild": "node ./scripts/copy-ort-wasm.mjs",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "node ./node_modules/vite/bin/vite.js build",
+    "preview": "node ./node_modules/vite/bin/vite.js preview"
   },
   "notes": {
     "plotly": "Loaded via CDN in index.html — window.Plotly",
