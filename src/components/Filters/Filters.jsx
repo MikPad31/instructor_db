@@ -40,6 +40,7 @@ export default function Filters({
           <option value="objective_low_rate">Highest low-score rate</option>
         </select>
       </div>
+
     </div>
   );
 }

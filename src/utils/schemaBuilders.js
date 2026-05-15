@@ -23,6 +23,7 @@ function parseGradesheetTitle(title) {
 
   if (!m) {
     return {
+      student_id_raw: raw || null,
       student_name: raw || null,
       lesson_number: null,
       lesson_start: null,
@@ -43,6 +44,7 @@ function parseGradesheetTitle(title) {
   const module = sortiePart.split(/\s+/)[0] || "Unknown";
 
   return {
+    student_id_raw: traineePart || null,
     student_name: normalizeName(student),
     lesson_number: sortiePart,
     lesson_start: parseExcelDate(datePart),
@@ -171,6 +173,7 @@ export function buildFromGradesheetItem(rows) {
     const feedback = r["cr0a6_feedbackcomments"];
 
     return {
+      student_id_raw: parsedTitle.student_id_raw,
       student_name_clean: parsedTitle.student_name,
       instructor_name_clean: instructorName,
       module_clean: parsedTitle.module,
@@ -204,6 +207,7 @@ export function buildFromGradesheetItem(rows) {
       lessonMap.set(lessonId, {
         LESSON_DS_ID: lessonId,
         STUDENT_ID: r.student_name_clean,
+        student_id_raw: r.student_id_raw,
         student_name: r.student_name_clean,
         INSTRUCTOR_ID: r.instructor_name_clean,
         instructor_name: r.instructor_name_clean,
@@ -244,6 +248,7 @@ export function buildFromGradesheetItem(rows) {
     .filter((r) => r.raw_score !== null)
     .map((r) => ({
       STUDENT_ID: r.student_name_clean,
+      student_id_raw: r.student_id_raw,
       student_name: r.student_name_clean,
       INSTRUCTOR_ID: r.instructor_name_clean,
       instructor_name: r.instructor_name_clean,

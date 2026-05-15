@@ -1,0 +1,621 @@
+{
+  "name": "cr0d9_studentgrowthrecord",
+  "title": "Student Growth Record",
+  "schema": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "x-ms-dataverse-entity": true,
+      "x-ms-dataverse-entityset": "cr0d9_studentgrowthrecords",
+      "x-ms-dataverse-primary-id": "cr0d9_studentgrowthrecordid",
+      "x-ms-dataverse-primary-name": "cr0d9_studentidentifier",
+      "properties": {
+        "cr0d9_averagecreoc": {
+          "type": "string",
+          "title": "av_creoc",
+          "x-ms-dataverse-attribute": "cr0d9_averagecreoc",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_averagecreoc"
+        },
+        "cr0d9_awcstreambinary": {
+          "type": "string",
+          "title": "AWC_stream_binary",
+          "x-ms-dataverse-attribute": "cr0d9_awcstreambinary",
+          "x-ms-dataverse-type": "IntegerType",
+          "x-ms-schema-name": "cr0d9_awcstreambinary"
+        },
+        "cr0d9_awcstreamcount": {
+          "type": "string",
+          "title": "AWC_stream",
+          "x-ms-dataverse-attribute": "cr0d9_awcstreamcount",
+          "x-ms-dataverse-type": "IntegerType",
+          "x-ms-schema-name": "cr0d9_awcstreamcount"
+        },
+        "cr0d9_growthhour1": {
+          "type": "string",
+          "title": "GH 1",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour1",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour1"
+        },
+        "cr0d9_growthhour10": {
+          "type": "string",
+          "title": "GH 10",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour10",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour10"
+        },
+        "cr0d9_growthhour11": {
+          "type": "string",
+          "title": "GH 11",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour11",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour11"
+        },
+        "cr0d9_growthhour12": {
+          "type": "string",
+          "title": "GH 12",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour12",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour12"
+        },
+        "cr0d9_growthhour13": {
+          "type": "string",
+          "title": "GH 13",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour13",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour13"
+        },
+        "cr0d9_growthhour14": {
+          "type": "string",
+          "title": "GH 14",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour14",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour14"
+        },
+        "cr0d9_growthhour15": {
+          "type": "string",
+          "title": "GH 15",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour15",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour15"
+        },
+        "cr0d9_growthhour17": {
+          "type": "string",
+          "title": "GH 17",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour17",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour17"
+        },
+        "cr0d9_growthhour19": {
+          "type": "string",
+          "title": "GH 19",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour19",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour19"
+        },
+        "cr0d9_growthhour2": {
+          "type": "string",
+          "title": "GH 2",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour2",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour2"
+        },
+        "cr0d9_growthhour21": {
+          "type": "string",
+          "title": "GH 21",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour21",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour21"
+        },
+        "cr0d9_growthhour22": {
+          "type": "string",
+          "title": "GH 22",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour22",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour22"
+        },
+        "cr0d9_growthhour24": {
+          "type": "string",
+          "title": "GH 24",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour24",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour24"
+        },
+        "cr0d9_growthhour25": {
+          "type": "string",
+          "title": "GH 25",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour25",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour25"
+        },
+        "cr0d9_growthhour27": {
+          "type": "string",
+          "title": "GH 27",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour27",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour27"
+        },
+        "cr0d9_growthhour28": {
+          "type": "string",
+          "title": "GH 28",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour28",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour28"
+        },
+        "cr0d9_growthhour29": {
+          "type": "string",
+          "title": "GH 29",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour29",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour29"
+        },
+        "cr0d9_growthhour3": {
+          "type": "string",
+          "title": "GH 3",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour3",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour3"
+        },
+        "cr0d9_growthhour30": {
+          "type": "string",
+          "title": "GH 30",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour30",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour30"
+        },
+        "cr0d9_growthhour31": {
+          "type": "string",
+          "title": "GH 31",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour31",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour31"
+        },
+        "cr0d9_growthhour32": {
+          "type": "string",
+          "title": "GH 32",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour32",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour32"
+        },
+        "cr0d9_growthhour33": {
+          "type": "string",
+          "title": "GH 33",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour33",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour33"
+        },
+        "cr0d9_growthhour34": {
+          "type": "string",
+          "title": "GH 34",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour34",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour34"
+        },
+        "cr0d9_growthhour4": {
+          "type": "string",
+          "title": "GH 4",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour4",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour4"
+        },
+        "cr0d9_growthhour5": {
+          "type": "string",
+          "title": "GH 5",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour5",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour5"
+        },
+        "cr0d9_growthhour6": {
+          "type": "string",
+          "title": "GH 6",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour6",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour6"
+        },
+        "cr0d9_growthhour7": {
+          "type": "string",
+          "title": "GH 7",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour7",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour7"
+        },
+        "cr0d9_growthhour8": {
+          "type": "string",
+          "title": "GH 8",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour8",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour8"
+        },
+        "cr0d9_growthhour9": {
+          "type": "string",
+          "title": "GH 9",
+          "x-ms-dataverse-attribute": "cr0d9_growthhour9",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhour9"
+        },
+        "cr0d9_growthhourtotal": {
+          "type": "string",
+          "title": "GHT",
+          "x-ms-dataverse-attribute": "cr0d9_growthhourtotal",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_growthhourtotal"
+        },
+        "cr0d9_influencefactor1": {
+          "type": "string",
+          "title": "IF 1",
+          "x-ms-dataverse-attribute": "cr0d9_influencefactor1",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_influencefactor1"
+        },
+        "cr0d9_influencefactor2": {
+          "type": "string",
+          "title": "IF 2",
+          "x-ms-dataverse-attribute": "cr0d9_influencefactor2",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_influencefactor2"
+        },
+        "cr0d9_influencefactor3": {
+          "type": "string",
+          "title": "IF 3",
+          "x-ms-dataverse-attribute": "cr0d9_influencefactor3",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_influencefactor3"
+        },
+        "cr0d9_influencefactor4": {
+          "type": "string",
+          "title": "IF 4",
+          "x-ms-dataverse-attribute": "cr0d9_influencefactor4",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_influencefactor4"
+        },
+        "cr0d9_influencefactor5": {
+          "type": "string",
+          "title": "IF 5",
+          "x-ms-dataverse-attribute": "cr0d9_influencefactor5",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_influencefactor5"
+        },
+        "cr0d9_influencefactor6": {
+          "type": "string",
+          "title": "IF 6",
+          "x-ms-dataverse-attribute": "cr0d9_influencefactor6",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_influencefactor6"
+        },
+        "cr0d9_influencefactortotal": {
+          "type": "string",
+          "title": "IFT",
+          "x-ms-dataverse-attribute": "cr0d9_influencefactortotal",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "cr0d9_influencefactortotal"
+        },
+        "cr0d9_studentgrowthrecordid": {
+          "type": "string",
+          "title": "Student Growth Record",
+          "x-ms-dataverse-attribute": "cr0d9_studentgrowthrecordid",
+          "x-ms-dataverse-type": "UniqueidentifierType",
+          "x-ms-schema-name": "cr0d9_studentgrowthrecordId",
+          "x-ms-dataverse-primary-id": true,
+          "required": true,
+          "x-ms-keyType": "primary"
+        },
+        "cr0d9_studentidentifier": {
+          "type": "string",
+          "title": "STUDENT_ID",
+          "x-ms-dataverse-attribute": "cr0d9_studentidentifier",
+          "x-ms-dataverse-type": "StringType",
+          "x-ms-schema-name": "cr0d9_studentidentifier",
+          "x-ms-dataverse-primary-name": true,
+          "maxLength": 100
+        },
+        "createdby": {
+          "type": "string",
+          "title": "Created By",
+          "x-ms-dataverse-attribute": "createdby",
+          "x-ms-dataverse-type": "LookupType",
+          "x-ms-schema-name": "CreatedBy",
+          "x-ms-read-only": true
+        },
+        "createdbyname": {
+          "type": "string",
+          "title": "createdbyname",
+          "x-ms-dataverse-attribute": "createdbyname",
+          "x-ms-dataverse-type": "StringType",
+          "x-ms-schema-name": "CreatedByName",
+          "x-ms-read-only": true,
+          "maxLength": 100
+        },
+        "createdbyyominame": {
+          "type": "string",
+          "title": "createdbyyominame",
+          "x-ms-dataverse-attribute": "createdbyyominame",
+          "x-ms-dataverse-type": "StringType",
+          "x-ms-schema-name": "CreatedByYomiName",
+          "x-ms-read-only": true,
+          "required": true,
+          "maxLength": 100
+        },
+        "createdon": {
+          "type": "string",
+          "title": "Created On",
+          "x-ms-dataverse-attribute": "createdon",
+          "x-ms-dataverse-type": "DateTimeType",
+          "x-ms-schema-name": "CreatedOn",
+          "x-ms-read-only": true
+        },
+        "createdonbehalfby": {
+          "type": "string",
+          "title": "Created By (Delegate)",
+          "x-ms-dataverse-attribute": "createdonbehalfby",
+          "x-ms-dataverse-type": "LookupType",
+          "x-ms-schema-name": "CreatedOnBehalfBy",
+          "x-ms-read-only": true
+        },
+        "createdonbehalfbyname": {
+          "type": "string",
+          "title": "createdonbehalfbyname",
+          "x-ms-dataverse-attribute": "createdonbehalfbyname",
+          "x-ms-dataverse-type": "StringType",
+          "x-ms-schema-name": "CreatedOnBehalfByName",
+          "x-ms-read-only": true,
+          "maxLength": 100
+        },
+        "createdonbehalfbyyominame": {
+          "type": "string",
+          "title": "createdonbehalfbyyominame",
+          "x-ms-dataverse-attribute": "createdonbehalfbyyominame",
+          "x-ms-dataverse-type": "StringType",
+          "x-ms-schema-name": "CreatedOnBehalfByYomiName",
+          "x-ms-read-only": true,
+          "required": true,
+          "maxLength": 100
+        },
+        "importsequencenumber": {
+          "type": "string",
+          "title": "Import Sequence Number",
+          "x-ms-dataverse-attribute": "importsequencenumber",
+          "x-ms-dataverse-type": "IntegerType",
+          "x-ms-schema-name": "ImportSequenceNumber"
+        },
+        "modifiedby": {
+          "type": "string",
+          "title": "Modified By",
+          "x-ms-dataverse-attribute": "modifiedby",
+          "x-ms-dataverse-type": "LookupType",
+          "x-ms-schema-name": "ModifiedBy",
+          "x-ms-read-only": true
+        },
+        "modifiedbyname": {
+          "type": "string",
+          "title": "modifiedbyname",
+          "x-ms-dataverse-attribute": "modifiedbyname",
+          "x-ms-dataverse-type": "StringType",
+          "x-ms-schema-name": "ModifiedByName",
+          "x-ms-read-only": true,
+          "maxLength": 100
+        },
+        "modifiedbyyominame": {
+          "type": "string",
+          "title": "modifiedbyyominame",
+          "x-ms-dataverse-attribute": "modifiedbyyominame",
+          "x-ms-dataverse-type": "StringType",
+          "x-ms-schema-name": "ModifiedByYomiName",
+          "x-ms-read-only": true,
+          "required": true,
+          "maxLength": 100
+        },
+        "modifiedon": {
+          "type": "string",
+          "title": "Modified On",
+          "x-ms-dataverse-attribute": "modifiedon",
+          "x-ms-dataverse-type": "DateTimeType",
+          "x-ms-schema-name": "ModifiedOn",
+          "x-ms-read-only": true
+        },
+        "modifiedonbehalfby": {
+          "type": "string",
+          "title": "Modified By (Delegate)",
+          "x-ms-dataverse-attribute": "modifiedonbehalfby",
+          "x-ms-dataverse-type": "LookupType",
+          "x-ms-schema-name": "ModifiedOnBehalfBy",
+          "x-ms-read-only": true
+        },
+        "modifiedonbehalfbyname": {
+          "type": "string",
+          "title": "modifiedonbehalfbyname",
+          "x-ms-dataverse-attribute": "modifiedonbehalfbyname",
+          "x-ms-dataverse-type": "StringType",
+          "x-ms-schema-name": "ModifiedOnBehalfByName",
+          "x-ms-read-only": true,
+          "maxLength": 100
+        },
+        "modifiedonbehalfbyyominame": {
+          "type": "string",
+          "title": "modifiedonbehalfbyyominame",
+          "x-ms-dataverse-attribute": "modifiedonbehalfbyyominame",
+          "x-ms-dataverse-type": "StringType",
+          "x-ms-schema-name": "ModifiedOnBehalfByYomiName",
+          "x-ms-read-only": true,
+          "required": true,
+          "maxLength": 100
+        },
+        "overriddencreatedon": {
+          "type": "string",
+          "title": "Record Created On",
+          "x-ms-dataverse-attribute": "overriddencreatedon",
+          "x-ms-dataverse-type": "DateTimeType",
+          "x-ms-schema-name": "OverriddenCreatedOn"
+        },
+        "ownerid": {
+          "type": "string",
+          "title": "Owner",
+          "x-ms-dataverse-attribute": "ownerid",
+          "x-ms-dataverse-type": "OwnerType",
+          "x-ms-schema-name": "OwnerId",
+          "required": true
+        },
+        "owneridname": {
+          "type": "string",
+          "title": "owneridname",
+          "x-ms-dataverse-attribute": "owneridname",
+          "x-ms-dataverse-type": "StringType",
+          "x-ms-schema-name": "OwnerIdName",
+          "x-ms-read-only": true,
+          "required": true,
+          "maxLength": 100
+        },
+        "owneridtype": {
+          "type": "string",
+          "title": "owneridtype",
+          "x-ms-dataverse-attribute": "owneridtype",
+          "x-ms-dataverse-type": "EntityNameType",
+          "x-ms-schema-name": "OwnerIdType",
+          "required": true
+        },
+        "owneridyominame": {
+          "type": "string",
+          "title": "owneridyominame",
+          "x-ms-dataverse-attribute": "owneridyominame",
+          "x-ms-dataverse-type": "StringType",
+          "x-ms-schema-name": "OwnerIdYomiName",
+          "x-ms-read-only": true,
+          "required": true,
+          "maxLength": 100
+        },
+        "owningbusinessunit": {
+          "type": "string",
+          "title": "Owning Business Unit",
+          "x-ms-dataverse-attribute": "owningbusinessunit",
+          "x-ms-dataverse-type": "LookupType",
+          "x-ms-schema-name": "OwningBusinessUnit",
+          "x-ms-read-only": true
+        },
+        "owningbusinessunitname": {
+          "type": "string",
+          "title": "owningbusinessunitname",
+          "x-ms-dataverse-attribute": "owningbusinessunitname",
+          "x-ms-dataverse-type": "StringType",
+          "x-ms-schema-name": "OwningBusinessUnitName",
+          "x-ms-read-only": true,
+          "required": true,
+          "maxLength": 100
+        },
+        "owningteam": {
+          "type": "string",
+          "title": "Owning Team",
+          "x-ms-dataverse-attribute": "owningteam",
+          "x-ms-dataverse-type": "LookupType",
+          "x-ms-schema-name": "OwningTeam",
+          "x-ms-read-only": true
+        },
+        "owninguser": {
+          "type": "string",
+          "title": "Owning User",
+          "x-ms-dataverse-attribute": "owninguser",
+          "x-ms-dataverse-type": "LookupType",
+          "x-ms-schema-name": "OwningUser",
+          "x-ms-read-only": true
+        },
+        "statecode": {
+          "type": "string",
+          "title": "Status",
+          "x-ms-dataverse-attribute": "statecode",
+          "x-ms-dataverse-type": "StateType",
+          "x-ms-schema-name": "statecode",
+          "required": true,
+          "enum": [
+            "Active",
+            "Inactive"
+          ],
+          "x-ms-enum-values": [
+            0,
+            1
+          ],
+          "Color": [
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "1cdf7509-b74c-f111-bec6-000d3ac8cb86",
+          "x-ms-isGlobal": false,
+          "x-ms-optionsetdisplayname": "Status",
+          "x-ms-optionSetType": "State"
+        },
+        "statecodename": {
+          "type": "string",
+          "title": "statecodename",
+          "x-ms-dataverse-attribute": "statecodename",
+          "x-ms-dataverse-type": "VirtualType",
+          "x-ms-schema-name": "statecodeName",
+          "x-ms-read-only": true
+        },
+        "statuscode": {
+          "type": "string",
+          "title": "Status Reason",
+          "x-ms-dataverse-attribute": "statuscode",
+          "x-ms-dataverse-type": "StatusType",
+          "x-ms-schema-name": "statuscode",
+          "enum": [
+            "Active",
+            "Inactive"
+          ],
+          "x-ms-enum-values": [
+            1,
+            2
+          ],
+          "Color": [
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "26df7509-b74c-f111-bec6-000d3ac8cb86",
+          "x-ms-isGlobal": false,
+          "x-ms-optionsetdisplayname": "Status Reason",
+          "x-ms-optionSetType": "Status"
+        },
+        "statuscodename": {
+          "type": "string",
+          "title": "statuscodename",
+          "x-ms-dataverse-attribute": "statuscodename",
+          "x-ms-dataverse-type": "VirtualType",
+          "x-ms-schema-name": "statuscodeName",
+          "x-ms-read-only": true
+        },
+        "timezoneruleversionnumber": {
+          "type": "string",
+          "title": "Time Zone Rule Version Number",
+          "x-ms-dataverse-attribute": "timezoneruleversionnumber",
+          "x-ms-dataverse-type": "IntegerType",
+          "x-ms-schema-name": "TimeZoneRuleVersionNumber"
+        },
+        "utcconversiontimezonecode": {
+          "type": "string",
+          "title": "UTC Conversion Time Zone Code",
+          "x-ms-dataverse-attribute": "utcconversiontimezonecode",
+          "x-ms-dataverse-type": "IntegerType",
+          "x-ms-schema-name": "UTCConversionTimeZoneCode"
+        },
+        "versionnumber": {
+          "type": "string",
+          "title": "Version Number",
+          "x-ms-dataverse-attribute": "versionnumber",
+          "x-ms-dataverse-type": "BigIntType",
+          "x-ms-schema-name": "VersionNumber",
+          "x-ms-read-only": true
+        }
+      },
+      "required": [
+        "cr0d9_studentgrowthrecordid",
+        "createdbyyominame",
+        "createdonbehalfbyyominame",
+        "modifiedbyyominame",
+        "modifiedonbehalfbyyominame",
+        "ownerid",
+        "owneridname",
+        "owneridtype",
+        "owneridyominame",
+        "owningbusinessunitname",
+        "statecode"
+      ]
+    }
+  }
+}

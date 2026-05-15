@@ -8,8 +8,8 @@
   --good: #0f9d58;
   --warn: #f59e0b;
   --bad: #dc2626;
-  --font: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "DM Mono", "Fira Code", monospace;
+  --font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Consolas", "Courier New", monospace;
 }
 
 *,

@@ -1,4 +1,5 @@
 import { useRef, useEffect } from "react";
+import Plotly from "plotly.js-dist-min";
 import styles from "./PlotChart.module.css";
 
 /**
@@ -10,14 +11,14 @@ export default function PlotChart({ data, layout, tall = false }) {
   const ref = useRef(null);
 
   useEffect(() => {
-    if (!window.Plotly || !ref.current || !data.length) return;
+    if (!ref.current || !data.length) return;
 
     const mergedLayout = {
       margin: { l: 50, r: 20, t: 10, b: 40 },
       ...layout,
     };
 
-    window.Plotly.newPlot(ref.current, data, mergedLayout, {
+    Plotly.newPlot(ref.current, data, mergedLayout, {
       responsive: true,
       displayModeBar: false,
     });

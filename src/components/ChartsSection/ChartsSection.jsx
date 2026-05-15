@@ -9,6 +9,8 @@ export default function ChartsSection({
   classAvgSeries,
   studentFilter,
   metricFilter,
+  selectedStudentModuleScores,
+  historicalModuleAverages,
 }) {
   /* ── Trend chart ──────────────────────────────────────────────────────── */
   const trendData = useMemo(() => {
@@ -164,6 +166,56 @@ export default function ChartsSection({
     [metricFilter]
   );
 
+  /* ── Historical comparison chart ────────────────────────────────────── */
+  const comparisonData = useMemo(() => {
+    const modules =
+      historicalModuleAverages?.map((r) => r.module) ||
+      selectedStudentModuleScores?.map((r) => r.module) ||
+      [];
+
+    if (!modules.length) return [];
+
+    const data = [];
+    if (historicalModuleAverages) {
+      data.push({
+        x: modules,
+        y: historicalModuleAverages.map((r) => r.avg),
+        mode: "lines+markers",
+        name: "Historic fighter grades",
+        connectgaps: true,
+        line: { width: 3, dash: "dot" },
+      });
+    }
+
+    if (selectedStudentModuleScores) {
+      const label = studentFilter !== "ALL" ? studentFilter : "Batch average";
+      data.push({
+        x: modules,
+        y: selectedStudentModuleScores.map((r) => r.score),
+        mode: "lines+markers",
+        name: label,
+        connectgaps: true,
+      });
+    }
+
+    return data;
+  }, [historicalModuleAverages, selectedStudentModuleScores, studentFilter]);
+
+  const comparisonLayout = useMemo(
+    () => ({
+      xaxis: { title: "Module", tickangle: -35 },
+      yaxis: { title: "Score" },
+      legend: { orientation: "h" },
+      margin: { l: 50, r: 20, t: 10, b: 80 },
+    }),
+    []
+  );
+
+  const comparisonNote =
+    studentFilter === "ALL"
+      ? "Select a student to compare against historical pass averages."
+      : "Selected student vs historical pass averages (AWC_stream_binary = 1).";
+
   return (
     <>
       {/* Row 1: Trend + Distribution */}
@@ -199,6 +251,12 @@ export default function ChartsSection({
             Objectives with the lowest average raw score or highest low-score frequency.
           </p>
         </div>
+      </div>
+
+      <div className="card">
+        <h2>Compared against historic fighter grades</h2>
+        <PlotChart data={comparisonData} layout={comparisonLayout} tall />
+        <p className="small">{comparisonNote}</p>
       </div>
     </>
   );

@@ -4,15 +4,191 @@
  * Manages: app data, predictions, all four filters, and all derived/computed values.
  */
 
-import { useState, useCallback, useMemo, useEffect } from "react";
-import { mean } from "../utils/dataUtils";
+import { useState, useCallback, useMemo, useEffect, useRef } from "react";
+import { mean, toNumber } from "../utils/dataUtils";
 import { readRowsFromFile } from "../utils/fileReader";
-import { buildAppData, buildPredictionData } from "../utils/schemaBuilders";
+import { readRowsFromPowerTable } from "../utils/powerTableReader";
+import { buildAppData } from "../utils/schemaBuilders";
+import { buildPredictionsFromApp, MODEL_FEATURES } from "../utils/predictionInference";
+
+const MODULE_FEATURE_SET = new Set(MODEL_FEATURES);
+
+function extractModuleLabelForPlot(lessonNumber, lessonDescription) {
+  const combined = `${lessonNumber ?? ""} ${lessonDescription ?? ""}`.trim();
+  if (!combined) return null;
+
+  let upper = combined.toUpperCase();
+  if (upper.includes("SGH 1") || upper.includes("SGH 2") || upper.includes("SGH 3"))
+    return null;
+
+  upper = upper.replace(/\([^)]*\)/g, " ");
+  upper = upper.replace(/[+*^]/g, " ");
+  upper = upper.replace(/\s+/g, " ").trim();
+
+  if (/\bGHT\b/.test(upper)) return "GHT";
+  if (/\bIFT\b/.test(upper)) return "IFT";
+
+  const match = upper.match(/\b(GH|IF)\s*([0-9]{1,2})\b/);
+  if (!match) return null;
+
+  return `${match[1]} ${match[2]}`;
+}
+
+function buildStudentModuleScoresForPlot(app, studentName) {
+  if (!app || !studentName) return null;
+
+  const moduleScores = {};
+
+  if (app.schema === "gradesheet_item") {
+    const lessonMap = new Map();
+    app.objective_rows.forEach((row) => {
+      if (!row?.student_name || row.student_name !== studentName) return;
+      const lessonKey =
+        row.LESSON_DS_ID ||
+        `${row.student_name || ""}|||${row.LESSON_NUMBER || row.lesson_number || ""}|||${
+          row.lesson_start || ""
+        }`;
+
+      if (!lessonMap.has(lessonKey)) {
+        lessonMap.set(lessonKey, {
+          lessonNumber: row.LESSON_NUMBER ?? row.lesson_number,
+          lessonDescription: row.lesson_description,
+          scores: [],
+        });
+      }
+
+      const score = Number.isFinite(row.raw_score) ? row.raw_score : null;
+      if (score !== null) lessonMap.get(lessonKey).scores.push(score);
+    });
+
+    lessonMap.forEach((lesson) => {
+      const lessonScore = mean(lesson.scores);
+      if (lessonScore === null) return;
+      const moduleLabel = extractModuleLabelForPlot(
+        lesson.lessonNumber,
+        lesson.lessonDescription
+      );
+      if (!moduleLabel || !MODULE_FEATURE_SET.has(moduleLabel)) return;
+      const prev = moduleScores[moduleLabel];
+      if (prev === undefined || lessonScore > prev) moduleScores[moduleLabel] = lessonScore;
+    });
+  } else {
+    app.lesson_df.forEach((lesson) => {
+      if (!lesson?.student_name || lesson.student_name !== studentName) return;
+      const score = Number.isFinite(lesson.emp_eval_score) ? lesson.emp_eval_score : null;
+      if (score === null) return;
+      const moduleLabel = extractModuleLabelForPlot(lesson.lesson_number, lesson.lesson_description);
+      if (!moduleLabel || !MODULE_FEATURE_SET.has(moduleLabel)) return;
+      const prev = moduleScores[moduleLabel];
+      if (prev === undefined || score > prev) moduleScores[moduleLabel] = score;
+    });
+  }
+
+  return MODEL_FEATURES.map((module) => ({
+    module,
+    score: moduleScores[module] ?? null,
+  }));
+}
+
+function buildModuleScoresByStudentFromLessons(lessons) {
+  const byStudent = new Map();
+
+  lessons.forEach((lesson) => {
+    if (!lesson?.student_name) return;
+    const score = Number.isFinite(lesson.emp_eval_score) ? lesson.emp_eval_score : null;
+    if (score === null) return;
+    const moduleLabel = extractModuleLabelForPlot(lesson.lesson_number, lesson.lesson_description);
+    if (!moduleLabel || !MODULE_FEATURE_SET.has(moduleLabel)) return;
+
+    if (!byStudent.has(lesson.student_name)) byStudent.set(lesson.student_name, {});
+    const rowScores = byStudent.get(lesson.student_name);
+    const prev = rowScores[moduleLabel];
+    if (prev === undefined || score > prev) rowScores[moduleLabel] = score;
+  });
+
+  return byStudent;
+}
+
+function buildModuleScoresByStudentFromObjectives(objectiveRows) {
+  const lessonMap = new Map();
+  objectiveRows.forEach((row) => {
+    if (!row?.student_name) return;
+    const lessonKey =
+      row.LESSON_DS_ID ||
+      `${row.student_name || ""}|||${row.LESSON_NUMBER || row.lesson_number || ""}|||${
+        row.lesson_start || ""
+      }`;
+
+    if (!lessonMap.has(lessonKey)) {
+      lessonMap.set(lessonKey, {
+        studentName: row.student_name,
+        lessonNumber: row.LESSON_NUMBER ?? row.lesson_number,
+        lessonDescription: row.lesson_description,
+        scores: [],
+      });
+    }
+
+    const score = Number.isFinite(row.raw_score) ? row.raw_score : null;
+    if (score !== null) lessonMap.get(lessonKey).scores.push(score);
+  });
+
+  const byStudent = new Map();
+  lessonMap.forEach((lesson) => {
+    const lessonScore = mean(lesson.scores);
+    if (lessonScore === null) return;
+    const moduleLabel = extractModuleLabelForPlot(lesson.lessonNumber, lesson.lessonDescription);
+    if (!moduleLabel || !MODULE_FEATURE_SET.has(moduleLabel)) return;
+
+    if (!byStudent.has(lesson.studentName)) byStudent.set(lesson.studentName, {});
+    const rowScores = byStudent.get(lesson.studentName);
+    const prev = rowScores[moduleLabel];
+    if (prev === undefined || lessonScore > prev) rowScores[moduleLabel] = lessonScore;
+  });
+
+  return byStudent;
+}
+
+function buildModuleScoresForPlot(app, lessons, objectiveRows, studentFilter) {
+  if (!app) return null;
+
+  const byStudent =
+    app.schema === "gradesheet_item"
+      ? buildModuleScoresByStudentFromObjectives(objectiveRows)
+      : buildModuleScoresByStudentFromLessons(lessons);
+
+  if (studentFilter !== "ALL") {
+    const moduleScores = byStudent.get(studentFilter);
+    if (!moduleScores) return null;
+    return MODEL_FEATURES.map((module) => ({
+      module,
+      score: moduleScores[module] ?? null,
+    }));
+  }
+
+  const batch = {};
+  MODEL_FEATURES.forEach((module) => {
+    const vals = [];
+    byStudent.forEach((moduleScores) => {
+      const score = moduleScores[module];
+      if (score !== undefined && score !== null) vals.push(score);
+    });
+    batch[module] = vals.length ? mean(vals) : null;
+  });
+
+  return MODEL_FEATURES.map((module) => ({
+    module,
+    score: batch[module],
+  }));
+}
 
 export function useDashboardData() {
   const [app, setApp] = useState(null);
   const [predictions, setPredictions] = useState(null);
   const [status, setStatus] = useState({ msg: "No file loaded yet.", warn: false });
+  const [historicalPassAverages, setHistoricalPassAverages] = useState(null);
+  const [isUploadAnimating, setIsUploadAnimating] = useState(false);
+  const [isInferencing, setIsInferencing] = useState(false);
+  const uploadTimerRef = useRef(null);
 
   const [studentFilter, setStudentFilter] = useState("ALL");
   const [instructorFilter, setInstructorFilter] = useState("ALL");
@@ -28,9 +204,53 @@ export function useDashboardData() {
     }
   }, [app]);
 
+  useEffect(() => {
+    let active = true;
+    const loadHistorical = async () => {
+      try {
+        const rows = await readRowsFromPowerTable("Student Growth Record");
+        const passRows = rows.filter((row) => toNumber(row.AWC_stream_binary) === 1);
+        const averages = {};
+        MODEL_FEATURES.forEach((module) => {
+          const vals = passRows
+            .map((row) => toNumber(row[module]))
+            .filter((v) => v !== null);
+          averages[module] = vals.length ? mean(vals) : null;
+        });
+        if (active) {
+          setHistoricalPassAverages(averages);
+        }
+      } catch (err) {
+        console.error(err);
+        if (active) {
+          setStatus({
+            msg: "Could not load Student Growth Record from the PowerApps runtime.",
+            warn: true,
+          });
+        }
+      }
+    };
+
+    loadHistorical();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => () => {
+    if (uploadTimerRef.current) clearTimeout(uploadTimerRef.current);
+  }, []);
+
   /* ── File handlers ────────────────────────────────────────────────────── */
   const handleScoresFile = useCallback(async (file) => {
     try {
+      if (uploadTimerRef.current) clearTimeout(uploadTimerRef.current);
+      setIsUploadAnimating(true);
+      uploadTimerRef.current = setTimeout(() => {
+        setIsUploadAnimating(false);
+        uploadTimerRef.current = null;
+      }, 1500);
+
       setStatus({ msg: `Loading ${file.name}…`, warn: false });
       const rows = await readRowsFromFile(file);
       if (!rows.length) {
@@ -39,38 +259,42 @@ export function useDashboardData() {
       }
       const built = buildAppData(rows);
       setApp(built);
+      setPredictions(null);
       const modeLabel =
         built.schema === "gradesheet_item" ? "GradesheetItem schema" : "Old LM schema";
+      const baseMsg = `Loaded ${file.name} · ${modeLabel} · ${built.lesson_df.length} lessons · ${built.objective_rows.length} scored objectives`;
+
+      if (built.schema !== "gradesheet_item") {
+        setStatus({
+          msg: `${baseMsg} · Predictions require GradesheetItem data`,
+          warn: true,
+        });
+        return;
+      }
+
+      setIsInferencing(true);
+      setStatus({ msg: `${baseMsg} · Running model inference…`, warn: false });
+      const { predictions: inferred, warning } = await buildPredictionsFromApp(built);
+      setIsInferencing(false);
+      if (inferred) {
+        setPredictions(inferred);
+        setStatus({
+          msg: `${baseMsg} · ${inferred.rows.length} predictions generated`,
+          warn: false,
+        });
+        return;
+      }
+
       setStatus({
-        msg: `Loaded ${file.name} · ${modeLabel} · ${built.lesson_df.length} lessons · ${built.objective_rows.length} scored objectives`,
-        warn: false,
+        msg: `${baseMsg} · ${warning || "No predictions generated"}`,
+        warn: true,
       });
     } catch (err) {
       console.error(err);
+      setIsInferencing(false);
       const msg = err.message || "Could not read the file.";
       setStatus({ msg, warn: true });
       alert(msg + " Open the browser console for more detail.");
-    }
-  }, []);
-
-  const handlePredictionFile = useCallback(async (file) => {
-    try {
-      const rows = await readRowsFromFile(file);
-      if (!rows.length) {
-        setStatus({ msg: "Prediction file is empty.", warn: true });
-        return;
-      }
-      const built = buildPredictionData(rows);
-      setPredictions(built);
-      setStatus({
-        msg: `Loaded prediction file ${file.name} · ${built.rows.length} prediction rows`,
-        warn: false,
-      });
-    } catch (err) {
-      console.error(err);
-      const msg = err.message || "Could not read prediction file.";
-      setStatus({ msg, warn: true });
-      alert(msg);
     }
   }, []);
 
@@ -115,11 +339,14 @@ export function useDashboardData() {
   /* ── Prediction KPIs ─────────────────────────────────────────────────── */
   const predKpis = useMemo(() => {
     if (!predictions || !predictions.rows.length) {
+      const fallback = app?.schema === "gradesheet_item"
+        ? "Upload scores file to run predictions"
+        : "Predictions require GradesheetItem data";
       return {
         bwc: "—",
         fighter: "—",
-        bwcNote: predictions ? "No matching record" : "Upload prediction file",
-        fighterNote: predictions ? "No matching record" : "Upload prediction file",
+        bwcNote: predictions ? "No matching record" : fallback,
+        fighterNote: predictions ? "No matching record" : fallback,
       };
     }
     if (studentFilter !== "ALL") {
@@ -157,7 +384,7 @@ export function useDashboardData() {
       bwcNote: "Average across visible students",
       fighterNote: "Average across visible students",
     };
-  }, [predictions, studentFilter, lessons]);
+  }, [predictions, studentFilter, lessons, app]);
 
   /* ── Class average series (all lessons, unfiltered) ──────────────────── */
   const classAvgSeries = useMemo(() => {
@@ -172,6 +399,20 @@ export function useDashboardData() {
     const dates = Object.keys(grouped).sort();
     return { x: dates, y: dates.map((d) => mean(grouped[d])) };
   }, [app]);
+
+  const selectedStudentModuleScores = useMemo(() => {
+    if (!app) return null;
+    return buildModuleScoresForPlot(app, lessons, objectiveRows, studentFilter);
+  }, [app, lessons, objectiveRows, studentFilter]);
+
+  const historicalModuleAverages = useMemo(() => {
+    if (!historicalPassAverages) return null;
+    return MODEL_FEATURES.map((module) => ({
+      module,
+      avg: historicalPassAverages[module] ?? null,
+    }));
+  }, [historicalPassAverages]);
+
 
   return {
     // raw state
@@ -189,8 +430,11 @@ export function useDashboardData() {
     kpis,
     predKpis,
     classAvgSeries,
+    selectedStudentModuleScores,
+    historicalModuleAverages,
+    isUploadAnimating,
+    isInferencing,
     // handlers
     handleScoresFile,
-    handlePredictionFile,
   };
 }

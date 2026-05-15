@@ -1,14 +1,24 @@
 {
   "version": "1.0",
-  "appId": "e004c51f-e1c0-402a-9621-8765793ca754",
-  "appDisplayName": "josh-dashboard-3",
+  "appId": "13fade8f-54bc-403d-9671-f7b720ffb31b",
+  "appDisplayName": "Instructor DB",
   "region": "prod",
-  "environmentId": "be6896e1-96f1-ebd4-9291-bb7afd80c186",
+  "environmentId": "64d995be-1db0-efda-a191-b5a8acfe5b8c",
   "description": " ",
   "buildPath": "./dist",
   "buildEntryPoint": "index.html",
   "localAppUrl": "http://localhost:3000",
   "logoPath": "Default",
   "connectionReferences": {},
-  "databaseReferences": {}
+  "databaseReferences": {
+    "default.cds": {
+      "dataSources": {
+        "studentgrowthrecord": {
+          "entitySetName": "cr0d9_studentgrowthrecords",
+          "logicalName": "cr0d9_studentgrowthrecord"
+        }
+      },
+      "environmentVariableName": ""
+    }
+  }
 }

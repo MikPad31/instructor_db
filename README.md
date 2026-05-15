@@ -60,3 +60,4 @@ npm run build
 - All schema parsing logic is in `src/utils/schemaBuilders.js`.
 - All state and derived data live in `src/hooks/useDashboardData.js` — components are kept as pure as possible.
 - CSS Modules are used per component; global variables and layout helpers are in `src/styles/global.css`.
+- **Predictions** are generated automatically from the uploaded scores file using ONNX models served from `public/models`.

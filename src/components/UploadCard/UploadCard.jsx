@@ -1,6 +1,7 @@
 import styles from "./UploadCard.module.css";
 
-export default function UploadCard({ status, onScoresFile, onPredictionFile }) {
+export default function UploadCard({ status, isUploading, isInferencing, onScoresFile }) {
+  const showSpinner = isUploading || isInferencing;
   return (
     <div className={`card ${styles.uploadCard}`}>
       <div className={styles.uploadRow}>
@@ -19,35 +20,16 @@ export default function UploadCard({ status, onScoresFile, onPredictionFile }) {
               }}
             />
             <div className={styles.uploadHelper}>
-              Excel / CSV with gradesheet scores and events.
-            </div>
-          </div>
-
-          <div className={styles.uploadBox}>
-            <label className={styles.uploadLabel} htmlFor="predictionFileInput">
-              Upload Prediction File
-            </label>
-            <input
-              id="predictionFileInput"
-              type="file"
-              accept=".csv,.xlsx,.xls"
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                if (f) onPredictionFile(f);
-              }}
-            />
-            <div className={styles.uploadHelper}>
-              CSV / Excel containing <strong>prob_bwc</strong> and{" "}
-              <strong>prob_fighter</strong>.
+              Excel / CSV with gradesheet scores and events. Predictions run automatically.
             </div>
           </div>
         </div>
 
         <div className={styles.statusRow}>
-          <span className="pill">Scores File → Dashboard</span>
-          <span className="pill">Prediction File → KPI Boxes</span>
+          <span className="pill">Scores File → Dashboard + Predictions</span>
           <div className={`${styles.status}${status.warn ? ` ${styles.warn}` : ""}`}>
-            {status.msg}
+            {showSpinner && <span className={styles.spinner} aria-hidden="true" />}
+            <span>{status.msg}</span>
           </div>
         </div>
       </div>

@@ -18,8 +18,11 @@ export default function App() {
     kpis,
     predKpis,
     classAvgSeries,
+    selectedStudentModuleScores,
+    historicalModuleAverages,
+    isUploadAnimating,
+    isInferencing,
     handleScoresFile,
-    handlePredictionFile,
   } = useDashboardData();
 
   return (
@@ -31,8 +34,9 @@ export default function App() {
 
       <UploadCard
         status={status}
+        isUploading={isUploadAnimating}
+        isInferencing={isInferencing}
         onScoresFile={handleScoresFile}
-        onPredictionFile={handlePredictionFile}
       />
 
       {app && (
@@ -54,6 +58,8 @@ export default function App() {
             classAvgSeries={classAvgSeries}
             studentFilter={studentFilter}
             metricFilter={metricFilter}
+            selectedStudentModuleScores={selectedStudentModuleScores}
+            historicalModuleAverages={historicalModuleAverages}
           />
 
           <TablesSection lessons={lessons} objectiveRows={objectiveRows} />
